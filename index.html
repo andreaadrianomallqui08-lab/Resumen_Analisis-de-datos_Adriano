@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Resumen integrador del curso Análisis de Datos: Python, manipulación, visualización y dashboards.">
+  <title>Análisis de Datos | Resumen integrador</title>
+  <style>
+    :root{
+      --navy:#102a43; --blue:#176b87; --teal:#2a9d8f; --gold:#d6a84f;
+      --ink:#243b53; --muted:#627789; --paper:#f5f8fb; --white:#fff;
+      --line:#dce6ed; --soft:#eaf3f6; --shadow:0 18px 48px rgba(16,42,67,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+    a{color:inherit;text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1160px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);letter-spacing:.02em}
+    .brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;color:white;font-weight:900}
+    .nav-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);font-weight:650}
+    .nav-links a:hover{color:var(--teal)}
+    .hero{background:radial-gradient(circle at 82% 18%,rgba(42,157,143,.22),transparent 28%),linear-gradient(125deg,#102a43 0%,#174d68 58%,#176b87 100%);color:white;overflow:hidden}
+    .hero-inner{max-width:1160px;margin:auto;padding:76px 24px 72px;display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800;color:#a9e3d9}
+    .eyebrow:before{content:"";width:27px;height:2px;background:var(--gold)}
+    h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:18px 0 20px;max-width:760px}
+    .hero p{font-size:1.08rem;color:#dceaf1;max-width:650px;margin:0}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+    .pill{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.09);padding:8px 13px;border-radius:999px;font-size:.82rem;color:#f1f7fa}
+    .hero-art{min-height:290px;position:relative;display:grid;place-items:center}
+    .orbit{width:260px;height:260px;border:1px solid rgba(255,255,255,.22);border-radius:50%;position:absolute}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%}
+    .orbit:before{inset:28px}.orbit:after{inset:62px}
+    .core{width:118px;height:118px;border-radius:34px;background:linear-gradient(145deg,#fff,#dceff0);color:var(--navy);display:grid;place-items:center;font-size:2.4rem;font-weight:900;box-shadow:0 20px 55px rgba(0,0,0,.2);z-index:2}
+    .float{position:absolute;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);font-size:.82rem;font-weight:750}
+    .f1{top:20px;left:8px}.f2{right:0;top:82px}.f3{bottom:20px;left:25px}.f4{bottom:28px;right:8px}
+    main{max-width:1160px;margin:auto;padding:58px 24px 80px}
+    .intro{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin-bottom:42px}
+    .intro-card,.info-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:var(--shadow)}
+    .intro-card h2{margin:0 0 10px;color:var(--navy);font-size:1.4rem}
+    .intro-card p{margin:0;color:var(--muted)}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .info-item{padding:12px 14px;background:var(--paper);border-radius:13px}
+    .info-item small{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:.65rem;font-weight:800;color:var(--muted)}
+    .info-item strong{font-size:.9rem;color:var(--navy)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:56px 0 22px}
+    .section-head h2{margin:0;color:var(--navy);font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-.04em}
+    .section-head p{margin:0;color:var(--muted);max-width:460px;font-size:.94rem}
+    .unit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .unit{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .unit-top{padding:22px 24px 19px;background:linear-gradient(110deg,var(--soft),#fff);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+    .unit-num{flex:0 0 48px;height:48px;border-radius:15px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;font-size:1.05rem}
+    .unit-top h3{margin:0;color:var(--navy);font-size:1.16rem;line-height:1.25}
+    .weeks{font-size:.77rem;color:var(--teal);font-weight:800;margin-top:5px}
+    .unit-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+    .unit-body p{margin:0;color:#526777;font-size:.93rem}
+    .label{font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin-bottom:5px}
+    .tools{display:flex;flex-wrap:wrap;gap:7px}
+    .tag{font-size:.76rem;font-weight:750;padding:6px 10px;border-radius:999px;background:#edf5f7;color:#235c70;border:1px solid #d9e9ed}
+    pre{margin:0;background:#102a43;color:#e5f3f5;border-radius:14px;padding:16px;overflow:auto;font-size:.78rem;line-height:1.55;border:1px solid #24445e}
+    code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+    .result{padding:12px 14px;background:#edf8f5;border-left:3px solid var(--teal);border-radius:0 10px 10px 0;font-size:.86rem;color:#24584f}
+    .wide-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .step{position:relative;padding:18px 15px;background:var(--paper);border-radius:16px;border:1px solid var(--line)}
+    .step b{display:block;color:var(--navy);margin:7px 0 4px}
+    .step span{font-size:.82rem;color:var(--muted)}
+    .step-num{width:28px;height:28px;border-radius:9px;background:var(--teal);color:white;display:grid;place-items:center;font-size:.8rem;font-weight:900}
+    .dashboard{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+    .dash-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+    .dash-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .dash-title strong{color:var(--navy)}
+    .live-dot{font-size:.72rem;color:var(--teal);font-weight:800}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .kpi{padding:13px;background:var(--paper);border-radius:12px}
+    .kpi small{display:block;color:var(--muted);font-size:.68rem}
+    .kpi strong{font-size:1.2rem;color:var(--navy)}
+    .bars{height:155px;display:flex;align-items:end;gap:14px;padding:12px 12px 0;border-bottom:1px solid var(--line);margin-top:18px}
+    .bar-wrap{flex:1;text-align:center;font-size:.72rem;color:var(--muted)}
+    .bar{width:100%;max-width:46px;margin:auto auto 7px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--teal),var(--blue));min-height:8px}
+    .bar-label{white-space:nowrap}
+    .donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;min-height:190px}
+    .donut{width:142px;height:142px;border-radius:50%;background:conic-gradient(var(--teal) 0 42%,var(--blue) 42% 73%,var(--gold) 73% 100%);position:relative}
+    .donut:after{content:"Datos";position:absolute;inset:22px;background:white;border-radius:50%;display:grid;place-items:center;color:var(--navy);font-weight:850}
+    .legend{font-size:.8rem;color:var(--muted);display:grid;gap:9px}
+    .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+    .conclusion{margin-top:24px;background:linear-gradient(120deg,#102a43,#176b87);color:white;border-radius:var(--radius);padding:30px}
+    .conclusion h2{margin:0 0 10px;font-size:1.55rem}
+    .conclusion p{margin:0;color:#e1edf2;max-width:950px}
+    footer{background:#0b2033;color:#b9cbd6;padding:25px 24px;text-align:center;font-size:.82rem}
+    .backtop{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:14px;background:var(--teal);color:white;display:grid;place-items:center;box-shadow:0 8px 25px rgba(0,0,0,.18);font-size:1.2rem}
+    @media(max-width:850px){
+      .hero-inner{grid-template-columns:1fr;padding-top:55px}.hero-art{min-height:235px}
+      .intro{grid-template-columns:1fr}.unit-grid{grid-template-columns:1fr}
+      .workflow{grid-template-columns:repeat(2,1fr)}.dashboard{grid-template-columns:1fr}
+      .nav{align-items:flex-start;flex-direction:column}.nav-links{gap:12px}
+    }
+    @media(max-width:520px){
+      main{padding:35px 15px 55px}.hero-inner{padding:48px 18px 45px}
+      .hero-art{transform:scale(.86);margin:-10px 0}
+      .section-head{display:block}.section-head p{margin-top:8px}
+      .workflow{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}
+      .unit-top,.unit-body{padding-left:18px;padding-right:18px}
+      .info-grid{grid-template-columns:1fr}
+    }
+    @media print{
+      .topbar,.backtop{display:none}.hero{background:#102a43!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      body{background:white}.unit,.intro-card,.info-card,.wide-card{box-shadow:none;break-inside:avoid}
+      main{padding-top:25px}.unit-grid{gap:12px}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio"><span class="brand-mark">AD</span><span>ANÁLISIS DE DATOS</span></a>
+      <div class="nav-links">
+        <a href="#unidad1">Python</a>
+        <a href="#unidad2">Manipulación</a>
+        <a href="#unidad3">Visualización</a>
+        <a href="#unidad4">Dashboards</a>
+        <a href="#conclusion">Conclusión</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Trabajo de investigación · Resumen integrador</span>
+        <h1>De los datos a las decisiones.</h1>
+        <p>Un recorrido por los aprendizajes del curso de Análisis de Datos: programación con Python, preparación de información, visualización y creación de paneles interactivos.</p>
+        <div class="hero-meta">
+          <span class="pill">4 unidades de aprendizaje</span>
+          <span class="pill">Semanas 1–18</span>
+          <span class="pill">HTML5 · CSS · JavaScript</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div><div class="core">∑</div>
+        <div class="float f1">Python</div><div class="float f2">NumPy + Pandas</div>
+        <div class="float f3">Matplotlib</div><div class="float f4">Looker Studio</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" aria-label="Datos del trabajo">
+      <div class="intro-card">
+        <h2>¿Qué integra este recorrido?</h2>
+        <p>El análisis de datos combina herramientas y procedimientos para convertir registros en información comprensible. Cada unidad aporta una etapa: programar, preparar, representar y comunicar los resultados.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-grid">
+          <div class="info-item"><small>Estudiante</small><strong>Andrea Rosa Adriano Tarazona</strong></div>
+          <div class="info-item"><small>Curso</small><strong>Análisis de Datos</strong></div>
+          <div class="info-item"><small>Docente</small><strong>Jhon Edward Requejo Mejía</strong></div>
+          <div class="info-item"><small>Institución</small><strong>Universidad Tecnológica del Perú (UTP)</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div><span class="eyebrow" style="color:var(--teal)">Contenido académico</span><h2>Las cuatro unidades</h2></div>
+      <p>Conceptos esenciales, herramientas trabajadas y una muestra de aplicación para cada etapa del análisis.</p>
+    </div>
+
+    <section class="unit-grid">
+      <article class="unit" id="unidad1">
+        <div class="unit-top"><div class="unit-num">01</div><div><h3>Introducción al lenguaje de programación Python</h3><div class="weeks">Semanas 1 a 4</div></div></div>
+        <div class="unit-body">
+          <div><div class="label">Logro de aprendizaje</div><p>Construir programas sencillos utilizando los fundamentos de Python para aplicarlos en actividades de analítica de datos.</p></div>
+          <div><div class="label">Conceptos clave</div><p>Python permite automatizar tareas, realizar cálculos y analizar información. Se estudiaron la salida y entrada de datos con <b>print()</b> e <b>input()</b>, variables, tipos de datos (int, float, str y bool) y operadores. Las condiciones <b>if/else</b> permiten tomar decisiones; los bucles <b>for/while</b> repiten instrucciones y las funciones organizan código reutilizable.</p></div>
+          <div><div class="label">Herramientas</div><div class="tools"><span class="tag">Google Colab</span><span class="tag">JupyterLab</span><span class="tag">Python</span><span class="tag">Funciones</span></div></div>
+          <div><div class="label">Ejemplo · cálculo de compra</div>
+            <pre><code>cantidad = 5
+precio = 12.50
+total = cantidad * precio
+
+if total &gt; 50:
+    print("Compra mayor a 50 soles:", total)
+else:
+    print("Compra de 50 soles o menos:", total)</code></pre>
+          </div>
+          <div class="result"><b>Resultado:</b> Compra mayor a 50 soles: 62.5. Se utilizan variables, operaciones y una condición para evaluar un importe.</div>
+        </div>
+      </article>
+
+      <article class="unit" id="unidad2">
+        <div class="unit-top"><div class="unit-num">02</div><div><h3>Manipulación de datos con Python</h3><div class="weeks">Semanas 5 a 8</div></div></div>
+        <div class="unit-body">
+          <div><div class="label">Logro de aprendizaje</div><p>Construir programas para manipular datos mediante las librerías especializadas NumPy y Pandas.</p></div>
+          <div><div class="label">Conceptos clave</div><p><b>NumPy</b> facilita operaciones numéricas y el trabajo con arreglos. <b>Pandas</b> organiza información en Series y DataFrames. Se practicó la carga y exportación de archivos CSV y Excel, así como la limpieza de valores faltantes, duplicados y outliers. La transformación incluye filtrar, agrupar, calcular y crear columnas.</p></div>
+          <div><div class="label">Herramientas</div><div class="tools"><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">CSV</span><span class="tag">Excel</span><span class="tag">DataFrames</span></div></div>
+          <div><div class="label">Ejemplo · depuración y cálculo</div>
+            <pre><code>import pandas as pd
+
+datos = pd.DataFrame({
+    'producto': ['A', 'B', 'A'],
+    'cantidad': [2, 3, 2],
+    'precio': [10, 15, 10]
+})
+datos = datos.drop_duplicates()
+datos['importe'] = datos['cantidad'] * datos['precio']
+print(datos)</code></pre>
+          </div>
+          <div class="result"><b>Resultado:</b> quedan dos registros únicos y una columna “importe” con valores 20 y 45. Es aplicable a la depuración de registros de compras o ventas.</div>
+        </div>
+      </article>
+
+      <article class="unit" id="unidad3">
+        <div class="unit-top"><div class="unit-num">03</div><div><h3>Visualización de datos con Python</h3><div class="weeks">Semanas 9 a 12</div></div></div>
+        <div class="unit-body">
+          <div><div class="label">Logro de aprendizaje</div><p>Construir programas sencillos para visualizar datos procesados utilizando librerías especializadas de Python.</p></div>
+          <div><div class="label">Conceptos clave</div><p>La visualización transforma resultados numéricos en gráficos que facilitan su interpretación. <b>Matplotlib</b> permite crear y personalizar gráficos; <b>Seaborn</b> ofrece visualizaciones estadísticas. Se revisaron gráficos de barras, líneas, dispersión e histogramas, además de títulos, ejes, colores y leyendas.</p></div>
+          <div><div class="label">Herramientas</div><div class="tools"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">pyplot</span><span class="tag">Gráficos</span></div></div>
+          <div><div class="label">Ejemplo · ventas mensuales</div>
+            <pre><code>import matplotlib.pyplot as plt
+
+meses = ['Enero', 'Febrero', 'Marzo']
+ventas = [1200, 1500, 1350]
+
+plt.bar(meses, ventas)
+plt.title('Ventas mensuales')
+plt.xlabel('Mes')
+plt.ylabel('Ventas (S/)')
+plt.show()</code></pre>
+          </div>
+          <div class="result"><b>Resultado:</b> febrero presenta el mayor nivel de ventas, con S/ 1,500. El gráfico permite comparar los meses rápidamente.</div>
+        </div>
+      </article>
+
+      <article class="unit" id="unidad4">
+        <div class="unit-top"><div class="unit-num">04</div><div><h3>Creación de informes y paneles de datos</h3><div class="weeks">Semanas 13 a 18</div></div></div>
+        <div class="unit-body">
+          <div><div class="label">Logro de aprendizaje</div><p>Diseñar paneles interactivos e informes empresariales con Google Looker Studio, integrando datos procesados y visualizaciones para apoyar la toma de decisiones.</p></div>
+          <div><div class="label">Conceptos clave</div><p><b>Google Looker Studio</b> convierte datos en informes visuales y dashboards. Se trabajó con la interfaz, configuración de fuentes de datos, revisión de campos y métricas, transformaciones, campos calculados y organización de dimensiones. Los filtros y controles interactivos permiten consultar periodos y categorías específicas.</p></div>
+          <div><div class="label">Herramientas</div><div class="tools"><span class="tag">Looker Studio</span><span class="tag">Dashboards</span><span class="tag">Filtros</span><span class="tag">Indicadores</span><span class="tag">Fuentes de datos</span></div></div>
+          <div><div class="label">Ejemplo · panel de ventas</div><p>Con una hoja de cálculo que contenga fecha, producto, cantidad e importe, se puede crear un indicador del total vendido, un gráfico de ventas por mes y una tabla por producto. Un filtro de fechas permite seleccionar el periodo que se desea analizar.</p></div>
+          <div class="result"><b>Resultado esperado:</b> un panel dinámico para comparar ventas por periodo o producto. En contabilidad, una estructura similar puede apoyar el seguimiento de compras, gastos, cuentas por cobrar y presupuestos.</div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <div><span class="eyebrow" style="color:var(--teal)">Visión integrada</span><h2>Del registro al análisis</h2></div>
+      <p>Las unidades se conectan como un flujo de trabajo: cada etapa prepara el camino para obtener información útil.</p>
+    </div>
+    <section class="wide-card">
+      <div class="workflow">
+        <div class="step"><span class="step-num">1</span><b>Programar</b><span>Python permite crear instrucciones, automatizar cálculos y estructurar soluciones.</span></div>
+        <div class="step"><span class="step-num">2</span><b>Preparar</b><span>NumPy y Pandas ayudan a cargar, limpiar y transformar los registros.</span></div>
+        <div class="step"><span class="step-num">3</span><b>Visualizar</b><span>Matplotlib y Seaborn convierten los resultados en gráficos interpretables.</span></div>
+        <div class="step"><span class="step-num">4</span><b>Comunicar</b><span>Looker Studio integra indicadores y filtros en paneles para explorar resultados.</span></div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div><span class="eyebrow" style="color:var(--teal)">Ejemplo ilustrativo</span><h2>Cómo se presenta la información</h2></div>
+      <p>Representación referencial de un dashboard de ventas, basado en el ejemplo trabajado en las unidades.</p>
+    </div>
+    <section class="dashboard" aria-label="Ejemplo visual de panel de ventas">
+      <div class="dash-panel">
+        <div class="dash-title"><strong>Resumen de ventas</strong><span class="live-dot">● Vista demostrativa</span></div>
+        <div class="kpis">
+          <div class="kpi"><small>Total del periodo</small><strong>S/ 4,050</strong></div>
+          <div class="kpi"><small>Mes destacado</small><strong>Febrero</strong></div>
+          <div class="kpi"><small>Registros</small><strong>3 meses</strong></div>
+        </div>
+        <div class="bars" role="img" aria-label="Gráfico de barras: enero 1200 soles, febrero 1500 soles y marzo 1350 soles">
+          <div class="bar-wrap"><div class="bar" style="height:80%"></div><span class="bar-label">Enero</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:100%"></div><span class="bar-label">Febrero</span></div>
+          <div class="bar-wrap"><div class="bar" style="height:90%"></div><span class="bar-label">Marzo</span></div>
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-title"><strong>Composición ilustrativa</strong><span class="live-dot">Datos de muestra</span></div>
+        <div class="donut-wrap">
+          <div class="donut" role="img" aria-label="Gráfico circular decorativo de ejemplo"></div>
+          <div class="legend">
+            <span><i style="background:var(--teal)"></i>Categoría A</span>
+            <span><i style="background:var(--blue)"></i>Categoría B</span>
+            <span><i style="background:var(--gold)"></i>Categoría C</span>
+          </div>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin:0">La composición es únicamente demostrativa; no representa datos reales del curso.</p>
+      </div>
+    </section>
+
+    <section class="conclusion" id="conclusion">
+      <span class="eyebrow">Aprendizaje final</span>
+      <h2>Conclusión personal</h2>
+      <p>El curso de Análisis de Datos me permitió comprender cómo la programación y las herramientas digitales ayudan a transformar datos en información útil. Considero que lo más valioso fue conocer el proceso completo: desde los fundamentos de Python y la limpieza de información con Pandas, hasta la elaboración de gráficos y paneles interactivos. Estos conocimientos tienen aplicación directa en el ámbito contable, porque permiten revisar registros, analizar compras y ventas, identificar variaciones y preparar reportes de manera más ordenada. También comprendí que la calidad de los datos es esencial para obtener resultados confiables y contribuir a una mejor toma de decisiones.</p>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ANÁLISIS DE DATOS</strong> · Trabajo de investigación · Andrea Rosa Adriano Tarazona · UTP
+  </footer>
+  <a class="backtop" href="#inicio" aria-label="Volver al inicio">↑</a>
+</body>
+</html>
